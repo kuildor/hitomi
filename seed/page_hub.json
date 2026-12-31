@@ -4,6 +4,9 @@
     "url": ""
   },
   "buttons": [],
+  "onpageopened": {
+    "hide-node": "mission_briefing"
+  },
   "permalinks": [
     {
       "name": "HOME",
@@ -29,57 +32,73 @@
         "view": "menu3.MenuElementRoot",
         "children": [
           {
+            "controller": "list",
             "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
             "data": {
-              "name": "PARIS - THE SHOWSTOPPER"
-            },
-            "actions": {
-              "accept": {
-                "link": {
-                  "page": "loadout",
-                  "args": {
-                    "url": "loadout",
-                    "args": {
-                      "gatemode": "agent47",
-                      "contractid": "00000000-0000-0000-0000-000000000200"
-                    },
-                    "gatemode": "agent47",
-                    "contractid": "00000000-0000-0000-0000-000000000200"
-                  }
-                }
-              },
-              "select": {
-                "show-node": "mission_briefing"
-              },
-              "deselect": {
-                "hide-node": "mission_briefing"
-              }
-            }
-          },
-          {
-            "view": "menu3.MenuElement",
-            "data": {
-              "name": "PARIS - WHITE RUSSIAN"
+              "name": "PARIS"
             },
             "actions": {
               "select": {
                 "hide-node": "mission_briefing"
+              }
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "THE SHOWSTOPPER"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000200"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000200"
+                      }
+                    }
+                  },
+                  "select": {
+                    "show-node": "mission_briefing"
+                  },
+                  "deselect": {
+                    "hide-node": "mission_briefing"
+                  }
+                }
               },
-              "accept": {
-                "link": {
-                  "page": "loadout",
-                  "args": {
-                    "url": "loadout",
-                    "args": {
-                      "gatemode": "agent47",
-                      "contractid": "00000000-0000-0000-0000-000000000201"
-                    },
-                    "gatemode": "agent47",
-                    "contractid": "00000000-0000-0000-0000-000000000201"
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "THE WHITE RUSSIAN"
+                },
+                "actions": {
+                  "select": {
+                    "hide-node": "mission_briefing"
+                  },
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000201"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000201"
+                      }
+                    }
                   }
                 }
               }
-            }
+            ]
           },
           {
             "controller": "list",
@@ -87,7 +106,7 @@
             "collapsable": true,
             "collapsed": true,
             "data": {
-              "name": "COASTAL TOWN"
+              "name": "SAPIENZA"
             },
             "actions": {
               "select": {

@@ -52,28 +52,6 @@
                 }
               }
             }
-          },
-          {
-            "view": "menu3.MenuElement",
-            "data": {
-              "name": "WATCH BRIEFING"
-            },
-            "actions": {
-              "accept": {
-                "link": {
-                  "page": "briefingvideo",
-                  "args": {
-                    "url": "briefingvideo",
-                    "args": {
-                      "contractid": "00000000-0000-0000-0000-000000000200",
-                      "skipifshown": false
-                    },
-                    "contractid": "00000000-0000-0000-0000-000000000200",
-                    "skipifshown": false
-                  }
-                }
-              }
-            }
           }
         ]
       },

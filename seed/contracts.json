@@ -3,7 +3,7 @@
     "Metadata": {
       "Id": "00000000-0000-0000-0000-000000000201",
       "Title": "WHITE RUSSIAN",
-      "Description": "Experimental Paris scene (_Scene_WhiteRussian_01.entity). Eliminate Elusive Target.",
+      "Description": "Experimental Paris scene (_Scene_WhiteRussian_01.entity). Eliminate Evgeny Rasputin.",
       "ScenePath": "assembly:/_PRO/Scenes/Missions/Paris/_Scene_WhiteRussian_01.entity",
       "Location": "LOCATION_PARIS",
       "IsPublished": true,
@@ -14,7 +14,7 @@
         {
           "Id": 1,
           "Primary": true,
-          "Text": "Eliminate Elusive Target",
+          "Text": "Eliminate Evgeny Rasputin",
           "SuccessEvent": {
             "EventName": "Kill",
             "EventValues": {
@@ -30,7 +30,7 @@
     "Metadata": {
       "Id": "00000000-0000-0000-0000-000000000600",
       "Title": "WORLD OF TOMORROW",
-      "Description": "Experimental Coastal Town scene (Mission01.entity). Eliminate Silvio Caruso, Francesca De Santis, and sabotage the DNA virus research.",
+      "Description": "Experimental Coastal Town scene (Mission01.entity). Eliminate Silvio Caruso, Francesca De Santis, and destroy the DNA virus.",
       "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/Mission01.entity",
       "Location": "LOCATION_COASTALTOWN",
       "IsPublished": true,
