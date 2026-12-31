@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import struct
@@ -412,10 +413,10 @@ def _build_score_details_page(
                                             "url": "loadout",
                                             "args": {
                                                 "gatemode": "agent47",
-                                                "contractid": "00000000-0000-0000-0000-000000000200",
+                                                "contractid": cid,
                                             },
                                             "gatemode": "agent47",
-                                            "contractid": "00000000-0000-0000-0000-000000000200",
+                                            "contractid": cid,
                                         },
                                     }
                                 }
@@ -597,6 +598,148 @@ def _load_seed_json(filename: str) -> Any | None:
         return None
 
 
+_COASTAL_DISGUISES: list[tuple[str, str, str]] = [
+    ("d-it-bg", "Bodyguard", "TOKEN_OUTFIT_ITALY_BODYGUARD_MALE"),
+    ("d-it-chef", "Chef", "TOKEN_OUTFIT_ITALY_CHEF_MALE"),
+    ("d-it-waiter", "Waiter", "TOKEN_OUTFIT_ITALY_WAITER_MALE"),
+    ("d-it-doc", "Doctor", "TOKEN_OUTFIT_ITALY_DOCTOR_MALE"),
+    ("d-it-det", "Detective", "TOKEN_OUTFIT_ITALY_DETECTIVE_MALE"),
+    ("d-it-lab", "Lab Technician", "TOKEN_OUTFIT_ITALY_LABTECHNICIAN_MALE"),
+    ("d-it-bio", "Lab Biosuit", "TOKEN_OUTFIT_ITALY_LABBIOSUIT_MALE"),
+    ("d-it-gard", "Gardener", "TOKEN_OUTFIT_ITALY_GARDENER_MALE"),
+    ("d-it-plumb", "Plumber", "TOKEN_OUTFIT_ITALY_PLUMBER_MALE"),
+    ("d-it-priest", "Priest", "TOKEN_OUTFIT_ITALY_PRIST_MALE"),
+]
+
+_COASTAL_ENTRANCES: list[tuple[str, str]] = [
+    ("Main Entrance", "083a6cdd-668b-479a-9257-c3b10e0758d5"),
+    ("Mansion", "1021798e-cec1-4b43-ba33-69b7d53da867"),
+    ("Cafe", "3811b00d-65cc-4e8c-8885-bf13a712730d"),
+    ("Cafe Tower", "4970aae5-e4c1-4d5c-a66a-0fc06616211b"),
+    ("Main Entrance (Harbour)", "594366fe-ccfd-4da5-8374-9501c3616e99"),
+    ("Ruins", "a72bd197-f996-4e3b-b494-11f62296a2b3"),
+    ("Street", "c200b5c6-2c14-4602-b22d-3a67b9fb3e3b"),
+    ("Harbour", "c27f76ca-ed71-4b2d-9b9d-693875df830c"),
+]
+
+
+_BRIEFING_VIDEO_CONTRACTS: frozenset[str] = frozenset(
+    {
+        "00000000-0000-0000-0000-000000000200",
+        "00000000-0000-0000-0000-000000000600",
+    }
+)
+
+
+def _get_contract(contract_id: str) -> dict[str, Any] | None:
+    if contract_id:
+        contracts = _load_seed_json("contracts.json")
+        if isinstance(contracts, dict) and isinstance(contracts.get(contract_id), dict):
+            return contracts[contract_id]
+    data = _load_seed_json("contract_default.json")
+    return data if isinstance(data, dict) else None
+
+
+def _build_loadout_page(contract_id: str) -> dict[str, Any] | None:
+    template = _load_seed_json("page_loadout.json")
+    if not isinstance(template, dict):
+        return None
+    if not contract_id or contract_id == "00000000-0000-0000-0000-000000000200":
+        return template
+    contract = _get_contract(contract_id)
+    if not contract:
+        return template
+    meta = contract.get("Metadata") if isinstance(contract.get("Metadata"), dict) else {}
+    title = str(meta.get("Title") or "MISSION")
+    scene_path = str(meta.get("ScenePath") or "")
+    is_coastal = "/CoastalTown/" in scene_path
+    location_label = "COASTAL TOWN" if is_coastal else "PARIS, FRANCE"
+
+    page = copy.deepcopy(template)
+    page["title"] = f"{title} - LOADOUT"
+    body_children = page.get("body", {}).get("children", [])
+    if len(body_children) > 1:
+        right_children = body_children[1].get("children", [])
+        if right_children and right_children[0].get("view") == "menu3.BriefingHeaderTile":
+            right_children[0]["data"] = {"name": title, "creator": location_label}
+    if body_children:
+        menu_items = body_children[0].get("children", [])
+        if contract_id not in _BRIEFING_VIDEO_CONTRACTS:
+            menu_items = [
+                item for item in menu_items if item.get("data", {}).get("name") != "WATCH BRIEFING"
+            ]
+            body_children[0]["children"] = menu_items
+        for item in menu_items:
+            name = item.get("data", {}).get("name")
+            if name == "WATCH BRIEFING":
+                link_args = item.get("actions", {}).get("accept", {}).get("link", {}).get("args", {})
+                if isinstance(link_args, dict):
+                    link_args["contractid"] = contract_id
+                    if isinstance(link_args.get("args"), dict):
+                        link_args["args"]["contractid"] = contract_id
+            elif is_coastal and name == "SLOT: DISGUISE":
+                item["children"] = [
+                    {
+                        "view": "menu3.MenuElement",
+                        "data": {"name": "Default Suit"},
+                        "actions": {
+                            "accept": {
+                                "loadout_equip_unequip": {
+                                    "slotid": "3",
+                                    "mode": "unequip",
+                                    "instance": {},
+                                }
+                            }
+                        },
+                    }
+                ] + [
+                    {
+                        "view": "menu3.MenuElement",
+                        "data": {"name": label},
+                        "actions": {
+                            "accept": {
+                                "loadout_equip_unequip": {
+                                    "slotid": "3",
+                                    "mode": "equip",
+                                    "instance": {
+                                        "InstanceId": inst_id,
+                                        "Unlockable": {
+                                            "Id": token_id,
+                                            "Properties": {"RepositoryId": token_id},
+                                        },
+                                    },
+                                }
+                            }
+                        },
+                    }
+                    for inst_id, label, token_id in _COASTAL_DISGUISES
+                ]
+            elif is_coastal and name == "ENTRANCE":
+                item["children"] = [
+                    {
+                        "view": "menu3.MenuElement",
+                        "data": {"name": label},
+                        "actions": {
+                            "accept": {
+                                "enable-entrance": {"target": ent_id},
+                            }
+                        },
+                    }
+                    for label, ent_id in _COASTAL_ENTRANCES
+                ] + [
+                    {
+                        "view": "menu3.MenuElement",
+                        "data": {"name": "All / Default"},
+                        "actions": {
+                            "accept": {
+                                "enable-entrance": {"target": ""},
+                            }
+                        },
+                    }
+                ]
+    return page
+
+
 def _log_request(
     request: Request,
     body_bytes: bytes,
@@ -724,9 +867,17 @@ async def catch_all(full_path: str, request: Request) -> Response:
             return JSONResponse(content={}, status_code=200)
 
         if path.rstrip("/").endswith("ContractsService/Get"):
-            contract = _load_seed_json("contract_default.json")
+            req_cid = ""
+            try:
+                payload = json.loads(body_bytes.decode("utf-8", errors="replace"))
+                if isinstance(payload, dict):
+                    req_cid = str(payload.get("id") or payload.get("contractId") or payload.get("contractid") or "")
+            except json.JSONDecodeError:
+                pass
+            contract = _get_contract(req_cid)
             if contract is not None:
-                _log_request(request, body_bytes, 200, "seed:contract_default.json")
+                note = f"seed:contracts.json#{req_cid}" if req_cid and contract.get("Metadata", {}).get("Id") == req_cid and req_cid != "00000000-0000-0000-0000-000000000200" else "seed:contract_default.json"
+                _log_request(request, body_bytes, 200, note)
                 return JSONResponse(content=contract, status_code=200)
 
         if path.rstrip("/").endswith("ContractsService/GetLeaderboard"):
@@ -781,6 +932,12 @@ async def catch_all(full_path: str, request: Request) -> Response:
                 from_page = request.query_params.get("from", "")
                 _log_request(request, body_bytes, 200, "dyn:scoredetails")
                 return JSONResponse(content=_build_score_details_page(sid, bg_url, cid, from_page), status_code=200)
+            if page_name == "loadout":
+                cid = request.query_params.get("contractid", "") or request.query_params.get("contractId", "")
+                loadout = _build_loadout_page(cid)
+                if loadout is not None:
+                    _log_request(request, body_bytes, 200, f"dyn:loadout#{cid or 'default'}")
+                    return JSONResponse(content=loadout, status_code=200)
             if page_name == "leaderboards":
                 cid = request.query_params.get("contractid", "") or request.query_params.get("contractId", "")
                 _log_request(request, body_bytes, 200, "dyn:leaderboards")

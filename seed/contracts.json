@@ -1,0 +1,210 @@
+{
+  "00000000-0000-0000-0000-000000000201": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000201",
+      "Title": "WHITE RUSSIAN",
+      "Description": "Experimental Paris scene (_Scene_WhiteRussian_01.entity). Eliminate Elusive Target.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/Paris/_Scene_WhiteRussian_01.entity",
+      "Location": "LOCATION_PARIS",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Elusive Target",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "e44ef736-8bba-4d58-8136-c1aca6b74d71"
+            }
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  },
+  "00000000-0000-0000-0000-000000000600": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000600",
+      "Title": "WORLD OF TOMORROW",
+      "Description": "Experimental Coastal Town scene (Mission01.entity). Eliminate Silvio Caruso, Francesca De Santis, and sabotage the DNA virus research.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/Mission01.entity",
+      "Location": "LOCATION_COASTALTOWN",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Silvio Caruso",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "0dfaea51-3c36-4722-9eff-f1e7ef139878"
+            }
+          },
+          "FailedEvent": {
+            "EventName": "SilvioEscaped",
+            "EventValues": {}
+          }
+        },
+        {
+          "Id": 2,
+          "Primary": true,
+          "Text": "Eliminate Francesca De Santis",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "94ab740b-b30f-4086-9aea-5c9c0de28456"
+            }
+          }
+        },
+        {
+          "Id": 3,
+          "Primary": true,
+          "Text": "Destroy the virus",
+          "SuccessEvent": {
+            "EventName": "VirusDestroyed",
+            "EventValues": {}
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  },
+  "00000000-0000-0000-0000-000000000203": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000203",
+      "Title": "MAMBA",
+      "Description": "Experimental Coastal Town scene (_Scene_Mission_Mamba.entity). Eliminate Marco Abiatti.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/_Scene_Mission_Mamba.entity",
+      "Location": "LOCATION_COASTALTOWN",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Marco Abiatti",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "853b4070-99b1-45da-938b-6fa7947eb7cd"
+            }
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  },
+  "00000000-0000-0000-0000-000000000204": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000204",
+      "Title": "VIPER",
+      "Description": "Experimental Coastal Town scene (_Scene_Mission_Viper.entity). Eliminate Sullivan.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/_Scene_Mission_Viper.entity",
+      "Location": "LOCATION_COASTALTOWN",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Sullivan",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "aeac11e8-80d8-403a-be25-7d576289c5b5"
+            }
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  },
+  "00000000-0000-0000-0000-000000000205": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000205",
+      "Title": "COPPERHEAD",
+      "Description": "Experimental Coastal Town scene (_Scene_Mission_Copperhead.entity). Eliminate Roman Strauss-Levine.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/_Scene_Mission_Copperhead.entity",
+      "Location": "LOCATION_COASTALTOWN",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Roman Strauss-Levine",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "d2c71b7c-8c85-479e-9c14-754f1b61f2e4"
+            }
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  },
+  "00000000-0000-0000-0000-000000000206": {
+    "Metadata": {
+      "Id": "00000000-0000-0000-0000-000000000206",
+      "Title": "MEERKAT",
+      "Description": "Experimental Coastal Town scene (_Scene_Mission_Meerkat.entity). Eliminate Renzo A. Caruso, Tito B. Caruso, and Orlando C. Caruso.",
+      "ScenePath": "assembly:/_PRO/Scenes/Missions/CoastalTown/_Scene_Mission_Meerkat.entity",
+      "Location": "LOCATION_COASTALTOWN",
+      "IsPublished": true,
+      "CreatorUserId": "33550336-0000-0000-0000-000000000047"
+    },
+    "Data": {
+      "Objectives": [
+        {
+          "Id": 1,
+          "Primary": true,
+          "Text": "Eliminate Renzo A. Caruso",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "db6d40af-6051-4489-9239-6c2cac719ecb"
+            }
+          }
+        },
+        {
+          "Id": 2,
+          "Primary": true,
+          "Text": "Eliminate Tito B. Caruso",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "a18aa6b0-153e-4478-bae1-b2051a6b18fa"
+            }
+          }
+        },
+        {
+          "Id": 3,
+          "Primary": true,
+          "Text": "Eliminate Orlando C. Caruso",
+          "SuccessEvent": {
+            "EventName": "Kill",
+            "EventValues": {
+              "RepositoryId": "698df586-c532-4dd5-9b7a-896ee16ba3d2"
+            }
+          }
+        }
+      ],
+      "GameChangers": []
+    }
+  }
+}

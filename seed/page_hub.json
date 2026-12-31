@@ -58,16 +58,154 @@
           },
           {
             "view": "menu3.MenuElement",
-            "pressable": false,
             "data": {
-              "name": "COASTAL TOWN (WIP)",
-              "isLocked": true
+              "name": "PARIS - WHITE RUSSIAN"
+            },
+            "actions": {
+              "select": {
+                "hide-node": "mission_briefing"
+              },
+              "accept": {
+                "link": {
+                  "page": "loadout",
+                  "args": {
+                    "url": "loadout",
+                    "args": {
+                      "gatemode": "agent47",
+                      "contractid": "00000000-0000-0000-0000-000000000201"
+                    },
+                    "gatemode": "agent47",
+                    "contractid": "00000000-0000-0000-0000-000000000201"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "COASTAL TOWN"
             },
             "actions": {
               "select": {
                 "hide-node": "mission_briefing"
               }
-            }
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "WORLD OF TOMORROW"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000600"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000600"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "MAMBA"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000203"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000203"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "VIPER"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000204"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000204"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "COPPERHEAD"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000205"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000205"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "MEERKAT"
+                },
+                "actions": {
+                  "accept": {
+                    "link": {
+                      "page": "loadout",
+                      "args": {
+                        "url": "loadout",
+                        "args": {
+                          "gatemode": "agent47",
+                          "contractid": "00000000-0000-0000-0000-000000000206"
+                        },
+                        "gatemode": "agent47",
+                        "contractid": "00000000-0000-0000-0000-000000000206"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         ]
       },
