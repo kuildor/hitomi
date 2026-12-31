@@ -1,0 +1,1072 @@
+{
+  "title": "THE SHOWSTOPPER - LOADOUT",
+  "background": {
+    "url": ""
+  },
+  "buttons": [],
+  "data": {
+    "LoadoutData": [
+      {
+        "SlotName": "weapon"
+      },
+      {
+        "SlotName": "gear1"
+      },
+      {
+        "SlotName": "gear2"
+      },
+      {
+        "SlotName": "disguise"
+      }
+    ]
+  },
+  "body": {
+    "controller": "group",
+    "children": [
+      {
+        "controller": "list",
+        "view": "menu3.MenuElementRoot",
+        "children": [
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "START MISSION"
+            },
+            "actions": {
+              "accept": {
+                "loadout_start-contract": {}
+              }
+            }
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "SLOT: PRIMARY"
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Silverballer (Desert)"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-sb",
+                        "Unlockable": {
+                          "Id": "13b0e2b1-f5b6-4b14-a783-f13394563f8e",
+                          "Properties": {
+                            "RepositoryId": "13b0e2b1-f5b6-4b14-a783-f13394563f8e"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "1911-S"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-1911",
+                        "Unlockable": {
+                          "Id": "18f306ed-eb55-42e8-b2cd-fdc595df5ee3",
+                          "Properties": {
+                            "RepositoryId": "18f306ed-eb55-42e8-b2cd-fdc595df5ee3"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Siez 31P"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-31p",
+                        "Unlockable": {
+                          "Id": "08c053de-5ed1-427b-aede-fe13d0480168",
+                          "Properties": {
+                            "RepositoryId": "08c053de-5ed1-427b-aede-fe13d0480168"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "SPS-12"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-sps12",
+                        "Unlockable": {
+                          "Id": "0d05335f-aea3-42de-b291-b28afcba92a2",
+                          "Properties": {
+                            "RepositoryId": "0d05335f-aea3-42de-b291-b28afcba92a2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Jaeger 7.62"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-jaeger",
+                        "Unlockable": {
+                          "Id": "1c4e773f-0006-43d9-9e52-ab77c43d8a56",
+                          "Properties": {
+                            "RepositoryId": "1c4e773f-0006-43d9-9e52-ab77c43d8a56"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Mark4A1"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-m4a1",
+                        "Unlockable": {
+                          "Id": "133463bf-f16b-454b-a1b2-26d649ff2724",
+                          "Properties": {
+                            "RepositoryId": "133463bf-f16b-454b-a1b2-26d649ff2724"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Clear Slot"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "unequip",
+                      "instance": {}
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "SLOT: GEAR 1"
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Fiber Wire"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-fw",
+                        "Unlockable": {
+                          "Id": "1a11a060-358c-4054-98ec-d3491af1d7c6",
+                          "Properties": {
+                            "RepositoryId": "1a11a060-358c-4054-98ec-d3491af1d7c6"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Coin"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-coin",
+                        "Unlockable": {
+                          "Id": "dda002e9-02b1-4208-82a5-cf059f3c79cf",
+                          "Properties": {
+                            "RepositoryId": "dda002e9-02b1-4208-82a5-cf059f3c79cf"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Lock Pick"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-lp",
+                        "Unlockable": {
+                          "Id": "b39d7a0d-e839-417b-880c-cf9b165d4e11",
+                          "Properties": {
+                            "RepositoryId": "b39d7a0d-e839-417b-880c-cf9b165d4e11"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Crowbar"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-cb",
+                        "Unlockable": {
+                          "Id": "01ed6d15-e26e-4362-b1a6-363684a7d0fd",
+                          "Properties": {
+                            "RepositoryId": "01ed6d15-e26e-4362-b1a6-363684a7d0fd"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Screwdriver"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-sd",
+                        "Unlockable": {
+                          "Id": "12cb6b51-a6dd-4bf5-9653-0ab727820cac",
+                          "Properties": {
+                            "RepositoryId": "12cb6b51-a6dd-4bf5-9653-0ab727820cac"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Katana"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-kt",
+                        "Unlockable": {
+                          "Id": "5631dace-7f4a-4df8-8e97-b47373b815ff",
+                          "Properties": {
+                            "RepositoryId": "5631dace-7f4a-4df8-8e97-b47373b815ff"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Emetic Vial"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-ev",
+                        "Unlockable": {
+                          "Id": "8b37a3a8-8a20-4262-81c5-0fcd15f4bba9",
+                          "Properties": {
+                            "RepositoryId": "8b37a3a8-8a20-4262-81c5-0fcd15f4bba9"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Fast Vial"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g1-fv",
+                        "Unlockable": {
+                          "Id": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2",
+                          "Properties": {
+                            "RepositoryId": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Clear Slot"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "1",
+                      "mode": "unequip",
+                      "instance": {}
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "SLOT: GEAR 2"
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Fiber Wire"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-fw",
+                        "Unlockable": {
+                          "Id": "1a11a060-358c-4054-98ec-d3491af1d7c6",
+                          "Properties": {
+                            "RepositoryId": "1a11a060-358c-4054-98ec-d3491af1d7c6"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Coin"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-coin",
+                        "Unlockable": {
+                          "Id": "dda002e9-02b1-4208-82a5-cf059f3c79cf",
+                          "Properties": {
+                            "RepositoryId": "dda002e9-02b1-4208-82a5-cf059f3c79cf"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Lock Pick"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-lp",
+                        "Unlockable": {
+                          "Id": "b39d7a0d-e839-417b-880c-cf9b165d4e11",
+                          "Properties": {
+                            "RepositoryId": "b39d7a0d-e839-417b-880c-cf9b165d4e11"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Crowbar"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-cb",
+                        "Unlockable": {
+                          "Id": "01ed6d15-e26e-4362-b1a6-363684a7d0fd",
+                          "Properties": {
+                            "RepositoryId": "01ed6d15-e26e-4362-b1a6-363684a7d0fd"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Screwdriver"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-sd",
+                        "Unlockable": {
+                          "Id": "12cb6b51-a6dd-4bf5-9653-0ab727820cac",
+                          "Properties": {
+                            "RepositoryId": "12cb6b51-a6dd-4bf5-9653-0ab727820cac"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Katana"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-kt",
+                        "Unlockable": {
+                          "Id": "5631dace-7f4a-4df8-8e97-b47373b815ff",
+                          "Properties": {
+                            "RepositoryId": "5631dace-7f4a-4df8-8e97-b47373b815ff"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Emetic Vial"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-ev",
+                        "Unlockable": {
+                          "Id": "8b37a3a8-8a20-4262-81c5-0fcd15f4bba9",
+                          "Properties": {
+                            "RepositoryId": "8b37a3a8-8a20-4262-81c5-0fcd15f4bba9"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Fast Vial"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "g2-fv",
+                        "Unlockable": {
+                          "Id": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2",
+                          "Properties": {
+                            "RepositoryId": "7d668011-77f9-4cae-97f1-e3eda5e0c8b2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Clear Slot"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "2",
+                      "mode": "unequip",
+                      "instance": {}
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "SLOT: DISGUISE"
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Default Suit"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "unequip",
+                      "instance": {}
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Waiter (Restaurant)"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-waiter",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_WAITER_RESTAURANT",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_WAITER_RESTAURANT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Bodyguard"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-bg",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_BODYGUARD",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_BODYGUARD"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Security Guard"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-sec",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_SECURITY_GUARD",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_SECURITY_GUARD"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Event Crew"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-crew",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_EVENTCREW_MALE",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_EVENTCREW_MALE"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Stylist"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-stylist",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_STYLIST_MALE",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_STYLIST_MALE"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Sheik"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-sheik",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_SHEIK",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_SHEIK"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Mime"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-mime",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_MIME",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_MIME"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Magician"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-mag",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_MAGICIAN",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_MAGICIAN"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Chef (Restaurant)"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "3",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "d-chef",
+                        "Unlockable": {
+                          "Id": "TOKEN_OUTFIT_PARIS_RESTAURANTCHEF_MALE",
+                          "Properties": {
+                            "RepositoryId": "TOKEN_OUTFIT_PARIS_RESTAURANTCHEF_MALE"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "controller": "list",
+            "view": "menu3.MenuElement",
+            "collapsable": true,
+            "collapsed": true,
+            "data": {
+              "name": "ENTRANCE"
+            },
+            "children": [
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Main Entrance"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "d76ae2ee-05ea-4f2b-a9c7-62efa6422628"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Entrance Lobby"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "0d60c92d-42fe-45e2-8579-66509f882432"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "First Floor"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "be610298-cbe8-47ce-9e90-951d2aae6f39"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Dressing Room"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "04834714-406b-444e-b0d8-2f1054c1f8b5"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Iago Auction"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "943b8f1f-10c4-4dbf-a67e-25ed343290f5"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Attic Room"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "e0e742f2-cfb3-464d-a388-f9e646663c5f"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Basement Lockerroom"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "c6765d3e-4031-4778-a5c5-a6d875131ea4"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Sniper Barge"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "67aec874-287f-4c82-9e01-3dbd7683faac"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Helicopter"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": "bb79e9aa-12c5-44ac-a216-f61d672a9cf4"
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "All / Default"
+                },
+                "actions": {
+                  "accept": {
+                    "enable-entrance": {
+                      "target": ""
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "WATCH BRIEFING"
+            },
+            "actions": {
+              "accept": {
+                "link": {
+                  "page": "briefingvideo",
+                  "args": {
+                    "url": "briefingvideo",
+                    "args": {
+                      "contractid": "00000000-0000-0000-0000-000000000200",
+                      "skipifshown": false
+                    },
+                    "contractid": "00000000-0000-0000-0000-000000000200",
+                    "skipifshown": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "BACK TO HUB"
+            },
+            "actions": {
+              "accept": {
+                "link": {
+                  "page": "hub",
+                  "args": {
+                    "url": "hub",
+                    "args": {
+                      "gatemode": "agent47"
+                    },
+                    "gatemode": "agent47"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "THE SHOWSTOPPER",
+              "creator": "PARIS, FRANCE"
+            }
+          },
+          {
+            "controller": "group",
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Select Primary, Gear 1/2, Disguise, or Entrance on the left, then choose START MISSION. Note: navigating to another page resets selected slots.",
+              "size": 18,
+              "width": 560,
+              "color": "ededed"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

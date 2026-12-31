@@ -1,0 +1,144 @@
+{
+  "title": "MESSAGE CENTER",
+  "permalinks": [
+    {
+      "name": "BACK TO HUB",
+      "accept": {
+        "link": {
+          "page": "hub",
+          "args": "gatemode=agent47",
+          "addtohistory": false
+        }
+      }
+    }
+  ],
+  "body": {
+    "id": "mc_list",
+    "controller": "list",
+    "direction": "vertical",
+    "children": [
+      {
+        "id": "mc_priority_news",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 0,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "PRIORITY NEWS",
+          "profile": "Beta placeholder: Priority News notifications will live here one day. No promises.",
+          "isNew": true,
+          "newText": "STUB"
+        }
+      },
+      {
+        "id": "mc_priority_tasks",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 1,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "PRIORITY TASKS",
+          "profile": "Beta placeholder: Priority Tasks notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_messages",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 2,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "MESSAGES",
+          "profile": "Beta placeholder: Messages notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_challenges",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 3,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "CHALLENGES",
+          "profile": "Beta placeholder: Challenges notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_competitions",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 4,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "COMPETITIONS",
+          "profile": "Beta placeholder: Competitions notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_friends",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 5,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "FRIENDS",
+          "profile": "Beta placeholder: Friends notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_assassin_profile",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 6,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "ASSASSIN PROFILE",
+          "profile": "Beta placeholder: Assassin Profile notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      },
+      {
+        "id": "mc_service",
+        "view": "menu3.messagecenter.MessageElement",
+        "ncols": 6,
+        "nrows": 1,
+        "col": 0,
+        "row": 7,
+        "selectable": true,
+        "pressable": true,
+        "data": {
+          "name": "SERVICE",
+          "profile": "Beta placeholder: Service notifications will live here one day. No promises.",
+          "isNew": false
+        }
+      }
+    ]
+  },
+  "data": {}
+}

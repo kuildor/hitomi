@@ -1,0 +1,55 @@
+# Python environment and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime artifacts, logs, backups, and indexed dumps
+logs/
+backups/
+catalog/
+*.jsonl
+*.log
+*.orig
+*.bak
+
+# Proprietary / extracted game files and media (never commit)
+*.pc_package
+*.pdb
+*.exe
+*.dll
+*.gfx
+*.gfxf
+*.gfxv
+*.gfxi
+*.usm
+*.bnk
+*.wem
+*.dds
+*.tga
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.ogg
+*.mp4
+*.webm
+static/images/
+dump_all/
+
+# Local overrides and secrets
+.env
+.env.*
+*.local.json
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

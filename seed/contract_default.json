@@ -1,0 +1,38 @@
+{
+  "Metadata": {
+    "Id": "00000000-0000-0000-0000-000000000200",
+    "Title": "THE SHOWSTOPPER",
+    "Description": "Eliminate Viktor Novikov and Dahlia Margolis at the Sanguine fashion show in Palais de Walewska.",
+    "ScenePath": "assembly:/_PRO/Scenes/Missions/Paris/_Scene_FashionShowHit_01.entity",
+    "Location": "LOCATION_PARIS",
+    "IsPublished": true,
+    "CreatorUserId": "00000000-0000-0000-0000-000000000047"
+  },
+  "Data": {
+    "Objectives": [
+      {
+        "Id": 1,
+        "Primary": true,
+        "Text": "Eliminate Viktor Novikov",
+        "SuccessEvent": {
+          "EventName": "Kill",
+          "EventValues": {
+            "RepositoryId": "052434e7-f451-462f-a9d7-13657cb047c0"
+          }
+        }
+      },
+      {
+        "Id": 2,
+        "Primary": true,
+        "Text": "Eliminate Dahlia Margolis",
+        "SuccessEvent": {
+          "EventName": "Kill",
+          "EventValues": {
+            "RepositoryId": "edad702b-5b37-4dc1-a47c-36a1588f1d3f"
+          }
+        }
+      }
+    ],
+    "GameChangers": []
+  }
+}

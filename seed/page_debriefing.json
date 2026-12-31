@@ -1,0 +1,109 @@
+{
+  "title": "THE SHOWSTOPPER - DEBRIEFING",
+  "background": {
+    "url": ""
+  },
+  "buttons": [],
+  "body": {
+    "controller": "group",
+    "children": [
+      {
+        "controller": "list",
+        "view": "menu3.MenuElementRoot",
+        "children": [
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "BACK TO HUB"
+            },
+            "actions": {
+              "accept": {
+                "link": {
+                  "page": "hub",
+                  "args": {
+                    "url": "hub",
+                    "args": {
+                      "gatemode": "agent47"
+                    },
+                    "gatemode": "agent47"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "REPLAY MISSION"
+            },
+            "actions": {
+              "accept": {
+                "link": {
+                  "page": "loadout",
+                  "args": {
+                    "url": "loadout",
+                    "args": {
+                      "gatemode": "agent47",
+                      "contractid": "00000000-0000-0000-0000-000000000200"
+                    },
+                    "gatemode": "agent47",
+                    "contractid": "00000000-0000-0000-0000-000000000200"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "view": "menu3.MenuElement",
+            "data": {
+              "name": "WATCH BRIEFING"
+            },
+            "actions": {
+              "accept": {
+                "link": {
+                  "page": "briefingvideo",
+                  "args": {
+                    "url": "briefingvideo",
+                    "args": {
+                      "contractid": "00000000-0000-0000-0000-000000000200",
+                      "skipifshown": false
+                    },
+                    "contractid": "00000000-0000-0000-0000-000000000200",
+                    "skipifshown": false
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "MISSION COMPLETE",
+              "creator": "THE SHOWSTOPPER - PARIS"
+            }
+          },
+          {
+            "controller": "group",
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Contract finished. Return to the hub or replay with a different loadout and entrance.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

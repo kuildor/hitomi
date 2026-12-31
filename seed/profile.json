@@ -1,0 +1,20 @@
+{
+  "Id": "33550336-0000-0000-0000-000000000047",
+  "Name": "Hitomi",
+  "LinkedAccounts": {
+    "dev": "Hitomi"
+  },
+  "WalletBalance": 0,
+  "Groups": [],
+  "Extensions": {
+    "inventory": {},
+    "progression": {
+      "XP": 0
+    },
+    "gameclient": {
+      "Country": "",
+      "LastEventId": "00000000-0000-0000-0000-000000000000"
+    },
+    "gamepersistentdata": {}
+  }
+}

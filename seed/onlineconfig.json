@@ -1,0 +1,6 @@
+{
+  "Online.BlobSignatureRenewalMinutes": 0.0,
+  "Online.BlobSignatureRenewalCooldownSeconds": 86400.0,
+  "Contracts.Events.PollingTime": 60,
+  "Contracts.Events.PollingRandomTime": 10
+}

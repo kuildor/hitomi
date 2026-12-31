@@ -1,0 +1,26 @@
+{
+  "Versions": [
+    {
+      "Name": "secondlive",
+      "GAME_VER": "6.19.0",
+      "SERVER_VER": {
+        "Configuration": {
+          "Url": "http://127.0.0.1:8080/resources/api/file/onlineconfig"
+        },
+        "Authentication": {
+          "AuthenticationHost": "http://127.0.0.1:8080",
+          "AuthenticationServicePathDev": "authentication/api/dev",
+          "AuthenticationServicePathSteam": "authentication/api/steam",
+          "UserChannelServicePath": "authentication/api/userchannel"
+        },
+        "Resources": {
+          "ResourcesServicePath": "resources/api/file"
+        },
+        "Metrics": {
+          "MetricsServerHost": "http://127.0.0.1:8080",
+          "MetricsServerServicePath": "metrics/api/data"
+        }
+      }
+    }
+  ]
+}
