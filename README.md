@@ -2,7 +2,7 @@
 
 A lightweight private server for an unreleased January 2015 game about a bald killer, who really enjoys nice suits and airport lounges.
 
-Its goal is purely archival and educational: let the client pass initialization, render the airport hub menu, display briefings/cards/notifications, launch playable scenes locally without talking to long-gone remote servers and see how the game was look in development stage.
+Its goal is purely archival and educational: let the client pass initialization, render the airport hub menu, display briefings/cards/notifications, launch playable scenes locally without talking to long-gone remote servers and see how the game looked during its development stage.
 
 > **Disclaimer:** This project contains no copyrighted game binaries, archives, or extracted assets. All protocol details were reconstructed strictly from local client logs, shipped UI scripts/templates, and static inspection of local libraries. **You must obtain game build by yourself.**
 
