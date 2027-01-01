@@ -188,6 +188,167 @@
               {
                 "view": "menu3.MenuElement",
                 "data": {
+                  "name": "1911-S 100"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-1911-100",
+                        "Unlockable": {
+                          "Id": "8474d09b-a827-4853-b04f-c3f3a5b0c81d",
+                          "Properties": {
+                            "RepositoryId": "8474d09b-a827-4853-b04f-c3f3a5b0c81d"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "1911-S/P"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-1911-sp",
+                        "Unlockable": {
+                          "Id": "8540a81c-6357-456e-82ce-0a450e59cc46",
+                          "Properties": {
+                            "RepositoryId": "8540a81c-6357-456e-82ce-0a450e59cc46"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "SPS-12 Precision (Sil.)"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-sps12-prec",
+                        "Unlockable": {
+                          "Id": "35cfa499-f379-4d3c-8845-5cb09f4cc30e",
+                          "Properties": {
+                            "RepositoryId": "35cfa499-f379-4d3c-8845-5cb09f4cc30e"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "SPS-12 Sweeper (Sil.)"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-sps12-sweep",
+                        "Unlockable": {
+                          "Id": "f7be4323-d07e-4329-860c-2677b32e264c",
+                          "Properties": {
+                            "RepositoryId": "f7be4323-d07e-4329-860c-2677b32e264c"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Jaeger 7.62 PSG T2B"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-jaeger-t2b",
+                        "Unlockable": {
+                          "Id": "1e7bb757-f3c7-4141-8991-2906295e9a8b",
+                          "Properties": {
+                            "RepositoryId": "1e7bb757-f3c7-4141-8991-2906295e9a8b"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Jaeger PSG RDS 230"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-jaeger-rds",
+                        "Unlockable": {
+                          "Id": "8d5b6a36-b591-4b85-9351-116867ee93b1",
+                          "Properties": {
+                            "RepositoryId": "8d5b6a36-b591-4b85-9351-116867ee93b1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
+                  "name": "Jaeger 7.62 PSG T3B"
+                },
+                "actions": {
+                  "accept": {
+                    "loadout_equip_unequip": {
+                      "slotid": "0",
+                      "mode": "equip",
+                      "instance": {
+                        "InstanceId": "w-jaeger-t3b",
+                        "Unlockable": {
+                          "Id": "82d3fc58-9668-4549-9b41-8224ee12f61e",
+                          "Properties": {
+                            "RepositoryId": "82d3fc58-9668-4549-9b41-8224ee12f61e"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "view": "menu3.MenuElement",
+                "data": {
                   "name": "Clear Slot"
                 },
                 "actions": {

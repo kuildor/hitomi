@@ -3,27 +3,24 @@
   "background": {
     "url": ""
   },
-  "buttons": [],
-  "onpageopened": {
-    "hide-node": "mission_briefing"
-  },
-  "permalinks": [
+  "buttons": [
     {
-      "name": "HOME",
-      "accept": {
-        "link": {
-          "page": "hub",
-          "args": {
-            "url": "hub",
-            "args": {
-              "gatemode": "agent47"
-            },
-            "gatemode": "agent47"
-          }
-        }
-      }
+      "actiontype": "cancel",
+      "actionlabel": "BACK"
     }
   ],
+  "onpageopened": {
+    "hide-node": [
+      "mission_briefing",
+      "briefing_0201",
+      "briefing_0600",
+      "briefing_0203",
+      "briefing_0204",
+      "briefing_0205",
+      "briefing_0206"
+    ]
+  },
+  "permalinks": [],
   "body": {
     "controller": "group",
     "children": [
@@ -38,11 +35,6 @@
             "collapsed": true,
             "data": {
               "name": "PARIS"
-            },
-            "actions": {
-              "select": {
-                "hide-node": "mission_briefing"
-              }
             },
             "children": [
               {
@@ -80,7 +72,10 @@
                 },
                 "actions": {
                   "select": {
-                    "hide-node": "mission_briefing"
+                    "show-node": "briefing_0201"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0201"
                   },
                   "accept": {
                     "link": {
@@ -108,11 +103,6 @@
             "data": {
               "name": "SAPIENZA"
             },
-            "actions": {
-              "select": {
-                "hide-node": "mission_briefing"
-              }
-            },
             "children": [
               {
                 "view": "menu3.MenuElement",
@@ -120,6 +110,12 @@
                   "name": "WORLD OF TOMORROW"
                 },
                 "actions": {
+                  "select": {
+                    "show-node": "briefing_0600"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0600"
+                  },
                   "accept": {
                     "link": {
                       "page": "loadout",
@@ -142,6 +138,12 @@
                   "name": "MAMBA"
                 },
                 "actions": {
+                  "select": {
+                    "show-node": "briefing_0203"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0203"
+                  },
                   "accept": {
                     "link": {
                       "page": "loadout",
@@ -164,6 +166,12 @@
                   "name": "VIPER"
                 },
                 "actions": {
+                  "select": {
+                    "show-node": "briefing_0204"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0204"
+                  },
                   "accept": {
                     "link": {
                       "page": "loadout",
@@ -186,6 +194,12 @@
                   "name": "COPPERHEAD"
                 },
                 "actions": {
+                  "select": {
+                    "show-node": "briefing_0205"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0205"
+                  },
                   "accept": {
                     "link": {
                       "page": "loadout",
@@ -208,6 +222,12 @@
                   "name": "MEERKAT"
                 },
                 "actions": {
+                  "select": {
+                    "show-node": "briefing_0206"
+                  },
+                  "deselect": {
+                    "hide-node": "briefing_0206"
+                  },
                   "accept": {
                     "link": {
                       "page": "loadout",
@@ -243,7 +263,6 @@
             }
           },
           {
-            "controller": "group",
             "view": "menu3.TextboxElement",
             "row": 2,
             "col": 0,
@@ -255,8 +274,24 @@
             }
           },
           {
-            "view": "menu3.BriefingTargetTile",
+            "view": "menu3.BriefingObjectivesTile",
             "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Viktor Novikov"
+                },
+                {
+                  "name": "Eliminate Dahlia Margolis"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
             "col": 0,
             "data": {
               "name": "Viktor Novikov",
@@ -266,10 +301,362 @@
           },
           {
             "view": "menu3.BriefingTargetTile",
-            "row": 4,
+            "row": 6,
             "col": 3,
             "data": {
               "name": "Dahlia Margolis",
+              "image": "",
+              "description": "Primary Target"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0201",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "THE WHITE RUSSIAN",
+              "creator": "PARIS, FRANCE"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Evgeny Rasputin in Paris.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Evgeny Rasputin"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Evgeny Rasputin",
+              "image": "",
+              "description": "Elusive Target"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0600",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "WORLD OF TOMORROW",
+              "creator": "SAPIENZA, ITALY"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Silvio Caruso, Francesca De Santis, and destroy the virus in Sapienza.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Silvio Caruso"
+                },
+                {
+                  "name": "Eliminate Francesca De Santis"
+                },
+                {
+                  "name": "Destroy the virus"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Silvio Caruso",
+              "image": "",
+              "description": "Primary Target"
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 3,
+            "data": {
+              "name": "Francesca De Santis",
+              "image": "",
+              "description": "Primary Target"
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 9,
+            "col": 0,
+            "data": {
+              "name": "DNA Virus",
+              "image": "",
+              "description": "Primary Objective"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0203",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "MAMBA",
+              "creator": "SAPIENZA, ITALY"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Marco Abiatti in Sapienza.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Marco Abiatti"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Marco Abiatti",
+              "image": "",
+              "description": "Primary Target"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0204",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "VIPER",
+              "creator": "SAPIENZA, ITALY"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Sullivan in Sapienza.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Sullivan"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Sullivan",
+              "image": "",
+              "description": "Primary Target"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0205",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "COPPERHEAD",
+              "creator": "SAPIENZA, ITALY"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Roman Strauss-Levine in Sapienza.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Roman Strauss-Levine"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Roman Strauss-Levine",
+              "image": "",
+              "description": "Primary Target"
+            }
+          }
+        ]
+      },
+      {
+        "controller": "group",
+        "id": "briefing_0206",
+        "selectable": false,
+        "col": 3,
+        "children": [
+          {
+            "controller": "group",
+            "view": "menu3.BriefingHeaderTile",
+            "data": {
+              "name": "MEERKAT",
+              "creator": "SAPIENZA, ITALY"
+            }
+          },
+          {
+            "view": "menu3.TextboxElement",
+            "row": 2,
+            "col": 0,
+            "data": {
+              "text": "Eliminate Renzo A. Caruso, Tito B. Caruso, and Orlando C. Caruso in Sapienza.",
+              "size": 20,
+              "width": 520,
+              "color": "ededed"
+            }
+          },
+          {
+            "view": "menu3.BriefingObjectivesTile",
+            "row": 4,
+            "col": 0,
+            "data": {
+              "name": "OBJECTIVES",
+              "objectives": [
+                {
+                  "name": "Eliminate Renzo A. Caruso"
+                },
+                {
+                  "name": "Eliminate Tito B. Caruso"
+                },
+                {
+                  "name": "Eliminate Orlando C. Caruso"
+                }
+              ]
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 0,
+            "data": {
+              "name": "Renzo A. Caruso",
+              "image": "",
+              "description": "Primary Target"
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 6,
+            "col": 3,
+            "data": {
+              "name": "Tito B. Caruso",
+              "image": "",
+              "description": "Primary Target"
+            }
+          },
+          {
+            "view": "menu3.BriefingTargetTile",
+            "row": 9,
+            "col": 0,
+            "data": {
+              "name": "Orlando C. Caruso",
               "image": "",
               "description": "Primary Target"
             }

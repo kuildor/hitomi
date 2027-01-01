@@ -21,6 +21,34 @@
           "MetricsServerServicePath": "metrics/api/data"
         }
       }
+    },
+    {
+      "Name": "default",
+      "GAME_VER": "6.27.8",
+      "SERVER_VER": {
+        "Configuration": {
+          "Url": "http://127.0.0.1:8080/resources/api/file/onlineconfig"
+        },
+        "Authentication": {
+          "AuthenticationHost": "http://127.0.0.1:8080",
+          "AuthenticationServicePathConfiguration": "authentication/api/configuration",
+          "AuthenticationServicePathDev": "authentication/api/dev",
+          "AuthenticationServicePathSteam": "authentication/api/steam",
+          "UserChannelServicePath": "authentication/api/userchannel"
+        },
+        "GlobalAuthentication": {
+          "AuthenticationHost": "http://127.0.0.1:8080",
+          "OAuthPath": "/oauth/token",
+          "RequestedAudience": "hitomi-local"
+        },
+        "Resources": {
+          "ResourcesServicePath": "resources/api/file"
+        },
+        "Metrics": {
+          "MetricsServerHost": "http://127.0.0.1:8080",
+          "MetricsServerServicePath": "metrics/api/data"
+        }
+      }
     }
   ]
 }

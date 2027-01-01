@@ -4,25 +4,45 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 import struct
 import zlib
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import LOGS_DIR, REQUESTS_LOG, SEED_DIR, SERVER_MODE, STATIC_DIR
+from .assets import ensure_assets_on_startup
+from .config import LOGS_DIR, REQUESTS_LOG, SEED_DIR, SERVER_MODE, SESSIONS_LOG, STATIC_DIR
 from .schemas import LoggedRequest
 
-app = FastAPI(title="Hitomi Local Mock Backend", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    ensure_assets_on_startup()
+    yield
+
+
+app = FastAPI(title="Hitomi Local Mock Backend", version="0.1.0", lifespan=lifespan)
 
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 SEED_DIR.mkdir(parents=True, exist_ok=True)
+
+_GRID_BG_PATH = STATIC_DIR / "images" / "ui" / "grid_assembled.png"
+
+
+@app.get("/static/images/ui/grid_assembled.png")
+async def grid_assembled_bg() -> Response:
+    if _GRID_BG_PATH.is_file():
+        return FileResponse(path=_GRID_BG_PATH, media_type="image/png")
+    return Response(content=_DARK_BG_PNG, media_type="image/png")
+
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
@@ -43,7 +63,54 @@ def _make_solid_png(width: int = 1920, height: int = 1080, rgb: tuple[int, int, 
     return b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 6)) + _chunk(b"IEND", b"")
 
 
+def _make_panel_png(
+    width: int = 540,
+    height: int = 76,
+    rgba: tuple[int, int, int, int] = (12, 12, 12, 195),
+) -> bytes:
+    def _chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+    row = b"\x00" + bytes(rgba) * width
+    raw = row * height
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 6)) + _chunk(b"IEND", b"")
+
+
 _DARK_BG_PNG: bytes = _make_solid_png()
+_PANEL_BG_PNG: bytes = _make_panel_png()
+
+
+def _build_hub_page(panel_bg_url: str) -> dict[str, Any] | None:
+    page = _load_seed_json("page_hub.json")
+    if not isinstance(page, dict):
+        return None
+    body_children = page.get("body", {}).get("children", [])
+    for group in body_children[1:]:
+        if not isinstance(group, dict):
+            continue
+        children = group.get("children")
+        if not isinstance(children, list):
+            continue
+        new_children: list[dict[str, Any]] = []
+        for child in children:
+            if isinstance(child, dict) and child.get("view") == "menu3.TextboxElement":
+                new_children.append(
+                    {
+                        "view": "menu3.ImageElement",
+                        "row": child.get("row", 2),
+                        "col": child.get("col", 0),
+                        "data": {
+                            "url": panel_bg_url,
+                            "width": 540,
+                            "height": 76,
+                        },
+                    }
+                )
+            new_children.append(child)
+        group["children"] = new_children
+    return page
 
 
 def _new_stats() -> dict[str, Any]:
@@ -65,6 +132,80 @@ def _new_stats() -> dict[str, Any]:
     }
 
 
+def _serialize_stats(st: dict[str, Any]) -> dict[str, Any]:
+    out = dict(st)
+    out["witnesses"] = sorted(str(x) for x in st.get("witnesses", set()))
+    return out
+
+
+def _deserialize_stats(raw: dict[str, Any]) -> dict[str, Any]:
+    st = _new_stats()
+    st["contract_id"] = str(raw.get("contract_id") or "")
+    for int_key in (
+        "kills",
+        "shots_fired",
+        "shots_hit",
+        "trespassing",
+        "disguise_blown",
+        "security_recorder",
+        "intel",
+        "exit_items",
+    ):
+        val = raw.get(int_key)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            st[int_key] = int(val)
+    witnesses = raw.get("witnesses")
+    if isinstance(witnesses, list):
+        st["witnesses"] = {str(x) for x in witnesses}
+    time_sec = raw.get("time_sec")
+    if isinstance(time_sec, (int, float)) and not isinstance(time_sec, bool):
+        st["time_sec"] = float(time_sec)
+    for ts_key in ("min_ts", "max_ts"):
+        val = raw.get(ts_key)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            st[ts_key] = val
+    st["completed"] = bool(raw.get("completed", False))
+    return st
+
+
+def _load_sessions() -> None:
+    global _LAST_SESSION_ID
+    if not SESSIONS_LOG.is_file():
+        return
+    try:
+        payload = json.loads(SESSIONS_LOG.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[sessions] ERROR reading {SESSIONS_LOG}: {exc}")
+        return
+    if not isinstance(payload, dict):
+        return
+    raw_sessions = payload.get("sessions")
+    if isinstance(raw_sessions, dict):
+        for sid, raw_st in raw_sessions.items():
+            if isinstance(sid, str) and sid and isinstance(raw_st, dict):
+                _SESSION_STATS[sid] = _deserialize_stats(raw_st)
+    last_sid = payload.get("last_session_id")
+    if isinstance(last_sid, str) and last_sid:
+        _LAST_SESSION_ID = last_sid
+
+
+def _save_sessions() -> None:
+    payload = {
+        "last_session_id": _LAST_SESSION_ID,
+        "sessions": {sid: _serialize_stats(st) for sid, st in _SESSION_STATS.items()},
+    }
+    tmp_path = SESSIONS_LOG.with_suffix(".json.tmp")
+    try:
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp_path, SESSIONS_LOG)
+    except OSError as exc:
+        print(f"[sessions] ERROR writing {SESSIONS_LOG}: {exc}")
+
+
+_load_sessions()
+
+
 def _record_events(body_bytes: bytes) -> None:
     global _LAST_SESSION_ID
     if not body_bytes:
@@ -80,12 +221,14 @@ def _record_events(body_bytes: bytes) -> None:
     values = payload.get("values") if isinstance(payload, dict) else None
     if not isinstance(values, list):
         return
+    dirty = False
     for ev in values:
         if not isinstance(ev, dict):
             continue
         sid = str(ev.get("ContractSessionId") or "")
         if not sid:
             continue
+        dirty = True
         _LAST_SESSION_ID = sid
         st = _SESSION_STATS.setdefault(sid, _new_stats())
         cid = str(ev.get("ContractId") or "")
@@ -126,6 +269,8 @@ def _record_events(body_bytes: bytes) -> None:
             st["exit_items"] = len(val)
         elif name == "ContractEnd":
             st["completed"] = True
+    if dirty:
+        _save_sessions()
 
 
 def _classify_rating(
@@ -383,7 +528,7 @@ def _build_score_details_page(
         "buttons": [
             {
                 "actiontype": "cancel",
-                "actionlabel": "$loc UI_BUTTON_PROMPTS_ACTION_BACK",
+                "actionlabel": "BACK",
             }
         ],
         "body": {
@@ -555,7 +700,7 @@ def _build_leaderboards_page(contract_id: str = "", bg_url: str = "") -> dict[st
         "buttons": [
             {
                 "actiontype": "cancel",
-                "actionlabel": "$loc UI_BUTTON_PROMPTS_ACTION_BACK",
+                "actionlabel": "BACK",
             }
         ],
         "body": {
@@ -775,6 +920,11 @@ async def dark_bg() -> Response:
     return Response(content=_DARK_BG_PNG, media_type="image/png")
 
 
+@app.get("/ui/panel_bg.png")
+async def panel_bg() -> Response:
+    return Response(content=_PANEL_BG_PNG, media_type="image/png")
+
+
 @app.api_route(
     "/{full_path:path}",
     methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"],
@@ -795,6 +945,16 @@ async def catch_all(full_path: str, request: Request) -> Response:
             if data is not None:
                 _log_request(request, body_bytes, 200, "seed:auth_dev_init.json")
                 return JSONResponse(content=data, status_code=200)
+
+        if path.rstrip("/").endswith("/oauth/token"):
+            token_resp = {
+                "token_type": "bearer",
+                "access_token": "local-dev-access-token",
+                "refresh_token": "local-dev-refresh-token",
+                "expires_in": 86400,
+            }
+            _log_request(request, body_bytes, 200, "stub:oauth_token")
+            return JSONResponse(content=token_resp, status_code=200)
 
         if path.rstrip("/").endswith("ProfileService/ResolvePlatformId"):
             profile = _load_seed_json("profile.json")
@@ -924,6 +1084,12 @@ async def catch_all(full_path: str, request: Request) -> Response:
             page_name = path.removeprefix("/profiles/page/").strip("/")
             sid = request.query_params.get("contractSessionId", "")
             bg_url = f"{str(request.base_url).rstrip('/')}/ui/dark_bg.png"
+            if page_name == "hub":
+                panel_url = f"{str(request.base_url).rstrip('/')}/ui/panel_bg.png"
+                hub = _build_hub_page(panel_url)
+                if hub is not None:
+                    _log_request(request, body_bytes, 200, "dyn:hub")
+                    return JSONResponse(content=hub, status_code=200)
             if page_name == "scoreoverview":
                 _log_request(request, body_bytes, 200, "dyn:scoreoverview")
                 return JSONResponse(content=_build_score_overview(sid), status_code=200)

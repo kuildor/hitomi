@@ -28,9 +28,9 @@
         "pressable": true,
         "data": {
           "name": "PRIORITY NEWS",
-          "profile": "Beta placeholder: Priority News notifications will live here one day. No promises.",
+          "profile": "You are running Hitomi v0.1.",
           "isNew": true,
-          "newText": "STUB"
+          "newText": "PRIORITY"
         }
       },
       {
@@ -44,7 +44,7 @@
         "pressable": true,
         "data": {
           "name": "PRIORITY TASKS",
-          "profile": "Beta placeholder: Priority Tasks notifications will live here one day. No promises.",
+          "profile": "I am hungry, by the way.",
           "isNew": false
         }
       },

@@ -23,15 +23,24 @@ Its goal is purely archival and educational: let the client pass initialization,
 | Profile resolution & persistence | Working | Returns local profile (`Hitomi`), handles event/persistent-data stubs |
 | Airport hub, profile bar & message center | Working | Renders real UI views, rank/stars, and 8 section placeholders |
 | Loadout screen & mission fetch | Working | Loads contract JSON and triggers mission startup |
-| Launching the fashion show scene from menu | Testing | Fixed `Data.Objectives[].Id` type mismatch (string → int); pending Wine re-test |
-| Secondary scenes & static preview PNGs | Planned | Not wired into enabled menu tiles yet |
+| Launching the fashion show scene from menu | Working | Numeric `Data.Objectives[].Id`; full briefing/loadout/mission/debriefing loop |
+| Secondary scenes & elusive target | Working (partial) | Coastal town (`0600`, `0203`–`0206`) and `0201` wired into collapsible hub briefings; `0204`–`0206` pending full Wine playtest |
+| Session persistence & local leaderboards | Working | Atomic save/load via `logs/sessions.json`, native ratings/leaderboards (`seed/leaderboard_entries.json`) |
+| Optional first-run asset extraction | Working | Read-only prompt extracts `grid_assembled.png` from `.pc_package` (with dark fallback) |
 
 ---
+## Supported builds 
+
+| Build (GAME_VERSION) | Date | Support
+| --- | --- | --- |
+| 482338 | 15 January 2015 | Supported |
+| 530949 | 3 July 2015 | Not supported |
+| 534170 | 12 July 2015 | In progress |
 
 ## Requirements
 
 - **Python 3.11+** (tested with Python 3.15 on Linux)
-- Untouched Jan 2015 build, without any DLL patches
+- Untouched game build, without any DLL patches
 - Windows 10+ or Linux with glibc 2.35+. ARM not supported.
 ---
 
@@ -41,7 +50,8 @@ Its goal is purely archival and educational: let the client pass initialization,
 hitomi_serv/
 ├── server/
 │   ├── __init__.py
-│   ├── config.py          # Env-driven host, port, mode, and directory paths
+│   ├── assets.py          # Optional read-only first-run asset extractor (.pc_package)
+│   ├── config.py          # Env-driven host, port, mode, archive path, and log paths
 │   ├── schemas.py         # Pydantic request log schema
 │   └── main.py            # FastAPI app (logger & mock modes, hot-reloaded seeds)
 ├── seed/                  # Data-driven JSON responses (edited without touching Python)
@@ -50,26 +60,35 @@ hitomi_serv/
 │   ├── blob_signature.json
 │   ├── onlineconfig.json
 │   ├── profile.json
+│   ├── next_campaign_item.json
+│   ├── leaderboard_entries.json
 │   ├── page_profileindicator.json
 │   ├── page_hub.json
 │   ├── page_loadout.json
+│   ├── page_debriefing.json
 │   ├── page_messagecenter.json
-│   ├── contract_<level>.json        # Active fashion-show contract definition
-│   └── page_mission_<level>.json    # Legacy unused draft
+│   ├── contract_default.json        # Active fashion-show contract definition
+│   └── contracts.json               # Additional contracts (0201, 0600, 0203–0206)
 ├── static/
+│   ├── surveyconfig.json
 │   └── phonehelp/
 │       ├── boot.json
 │       └── gate.json
-├── tools/                 # Read-only analysis & asset extraction utilities
+├── tools/                 # Read-only analysis, GUI viewer & optional patcher utilities
 │   ├── extract_strings.py
 │   ├── extract_pc_package.py
+│   ├── pkg_viewer.py
 │   ├── disasm_annotated.py
-│   └── dump_abc_tiles.py
+│   ├── dump_abc_tiles.py
+│   └── patch_hud_banner.py
 ├── catalog/               # Generated read-only string & scene indexes
 ├── backups/               # Unmodified backups of tweaked client config files
-│   └── engine.ini.orig
+│   ├── engine.ini.orig
+│   └── game.ui.dll.orig
 ├── logs/
-│   └── requests.jsonl     # Append-only raw HTTP request log
+│   ├── requests.jsonl     # Append-only raw HTTP request log
+│   ├── sessions.json      # Persisted mission session stats
+│   └── assets_setup.json  # Remembered first-run asset extraction choice
 ├── docs/                  # Internal notes (API_SPEC, PATCHES, PROGRESS)
 └── requirements.txt
 ```
@@ -142,8 +161,20 @@ Defined in [`server/config.py`](server/config.py):
 | `HITOMI_MODE` | `logger` | `logger` (log + `{}`) or `mock` (serve seeds & stubs) |
 | `HITOMI_HOST` | `127.0.0.1` | Configured bind host |
 | `HITOMI_PORT` | `8080` | Configured bind port |
+| `HITOMI_PKG` | `../Runtime/common/fullgame_temp.packagedefinition/2A247F1062907D0772723DC39FD64A36.pc_package` | Optional path to `.pc_package` archive for first-run asset extraction |
+| `HITOMI_EXTRACT_ASSETS` | `1`/`yes`/`true` to extract without prompt; `0`/`no`/`false` to skip and remember |
 
 Note: when launching via `uvicorn` CLI directly, pass `--host` and `--port` to `uvicorn`.
+
+### Optional First-Run Asset Extraction
+
+On startup, [`server/assets.py`](server/assets.py) checks whether optional UI files are present under `static/`:
+
+- `static/images/ui/grid_assembled.png` (`00DC2B2ABEFD1481.GFXI`) — improves readability in some menus.
+
+**If you prefer start server "as is" without asset extraction, just decline prompt.**
+
+If the server lives outside the game directory and the default `.pc_package` is not found, it prompts for the archive path (or accepts `HITOMI_PKG`). Your choice is saved in `logs/assets_setup.json`; delete that file or run with `HITOMI_EXTRACT_ASSETS=1` to trigger extraction later. Without the file (or in non-interactive mode), the server automatically falls back to a generated dark PNG.
 
 ---
 
@@ -154,24 +185,32 @@ All routes below are defined in [`server/main.py`](server/main.py). Any unknown 
 | Method / Path | Source | Notes |
 | --- | --- | --- |
 | `GET /_health` | built-in | Returns server status, active mode, and log file path |
-| `GET /files/onlineversionconfig.json` | `seed/onlineversionconfig.json` | `Versions` **must** be a JSON array, not an object |
+| `GET /ui/dark_bg.png` | generated PNG | 1920×1080 solid dark fallback background |
+| `GET /ui/panel_bg.png` | generated PNG | 540×76 semi-transparent dark backdrop for hub briefing descriptions |
+| `GET /static/images/ui/grid_assembled.png` | `static/` or fallback | Serves extracted `grid_assembled.png` if present, otherwise `_DARK_BG_PNG` |
+| `GET /files/onlineversionconfig.json` | `seed/onlineversionconfig.json` | `Versions` **must** be a JSON array (`secondlive` `6.19.0`; draft `default` `6.27.8` entry WIP) |
 | `GET .../authentication/api/dev/Init` | `seed/auth_dev_init.json` | Sets `result`, `token`, `bloburl`, `blobsig` (kept empty), `blobsigduration` |
+| `POST .../oauth/token` | stub token JSON | Draft bearer token response (WIP for later build) |
 | `GET .../resources/api/file/onlineconfig` | `seed/onlineconfig.json` | Sets `Online.BlobSignatureRenewalMinutes: 0.0` to avoid polling spam |
 | `POST .../ProfileService/ResolvePlatformId` | `seed/profile.json` | Expects a full profile JSON object (not a bare ID string) |
 | `POST .../ProfileService/CreateProfile` | `seed/profile.json` | Returns the same local profile |
 | `POST .../ProfileService/GetProfile` | `seed/profile.json` | Returns the same local profile |
+| `POST .../ProfileService/UpdateProfileWithRef` | in-memory profile | Updates local profile metadata in memory |
 | `POST .../ProfileService/UpdateExtensions` | stub `{}` | Accepts profile extension updates |
 | `POST .../AuthenticationService/RenewBlobSignature` | `seed/blob_signature.json` | Returns fresh `bloburl`/`blobsig`/`blobsigduration` payload |
-| `POST .../EventsService/SaveAndSynchronizeEvents` | stub `[]` | Acknowledges queued gameplay/UI events |
-| `POST .../EventsService/SaveEvents` | stub `[]` | Acknowledges saved events |
+| `POST .../EventsService/SaveAndSynchronizeEvents` | stub `[]` | Records gameplay stats into `logs/sessions.json` and acknowledges events |
+| `POST .../EventsService/SaveEvents` | stub `[]` | Records gameplay stats into `logs/sessions.json` and acknowledges events |
 | `POST .../GamePersistentDataService/GetData` | stub `{}` | Persistent UI flags (e.g., help prompts shown) |
 | `POST .../GamePersistentDataService/SaveData` | stub `{}` | Accepts persistent UI flag writes |
-| `POST .../ContractsService/Get` | `seed/contract_<level>.json` | Serves the active mission contract definition |
+| `POST .../ContractsService/Get` | `seed/contract_default.json` / `seed/contracts.json` | Serves contract JSON by ID |
+| `POST .../ContractsService/GetLeaderboard` | `seed/leaderboard_entries.json` + sessions | Returns ranked leaderboard entries merged with persisted runs |
 | `POST .../ChallengesService/GetAssociatedChallenges` | stub `[]` | Returns empty list of associated challenges |
 | `POST .../ChallengesService/GetAssociatedChallengesIds` | stub `[]` | Returns empty list of challenge IDs |
+| `POST .../ChallengesService/GetProgression` | stub `[]` | Returns empty progression list |
 | `POST .../ChallengesService/GetProgressionList` | stub `[]` | Returns empty progression list |
-| `GET /profiles/page/{page_name}` | `seed/page_{page_name}.json` | Dynamic page router (`profileindicator`, `hub`, `loadout`, `messagecenter`, ...) |
-| `GET /static/*` | `static/` | Static helper files (e.g., `/static/phonehelp/boot.json`, `gate.json`) |
+| `POST .../MessageCenterService/GetPlayNextCampaignItem` | `seed/next_campaign_item.json` | Also handles `GetPlayNextSecretWarItem` |
+| `GET /profiles/page/{page_name}` | `seed/page_{page_name}.json` / dynamic | Dynamic builders for `hub`, `loadout`, `scoreoverview`, `scoredetails`, `leaderboards`; static seeds for `profileindicator`, `debriefing`, `messagecenter` |
+| `GET /static/*` | `static/` | Static helper files (e.g., `/static/phonehelp/boot.json`, `gate.json`, `surveyconfig.json`) |
 | `POST .../metrics/api/data` | stub `{}` | Swallows client telemetry |
 
 ---
@@ -187,8 +226,10 @@ Key quirks verified directly from the client:
   - `menu3.MenuTile` reads `name`, `image`, `isContinue`, `isNew`, `newText`, `isLocked`, `hasCompletion`, `completionText`, `completionPercent`.
   - `menu3.messagecenter.MessageElement` reads `name` (header) and `profile` (body text).
 - **Navigation links**: `"link"` actions require `"page"` to be a registered client page entity (e.g., `hub`, `gate`, `loadout`, `messagecenter`) and `"args"` to be an object containing `"url"` and nested `"args"`.
-- **Permalinks**: input keys like `"accept"` belong at the top level of each permalink object.
-- **Contract objectives (`seed/contract_<level>.json`)**:
+- **Permalinks**: input keys like `"accept"` belong at the top level of each permalink object. The hub currently clears `permalinks` and uses `"buttons": [{"actiontype": "cancel", "actionlabel": "BACK"}]` to avoid a self-navigation loop.
+- **Collapsible hub briefing cards**: do **not** put `actions.select` with `hide-node` on parent collapsible nodes — the client walks up the parent chain when firing `select` and re-hides the child card. `onpageopened.hide-node` accepts an array of node IDs.
+- **Loadout weapons & Point Shooting (`seed/page_loadout.json`)**: `SLOT: PRIMARY` includes all 8 firearms in the build that explicitly set `m_bPointShootingAllowed = 1` (`1911-S`, `1911-S 100`, `1911-S/P`, `SPS-12 Precision (Sil.)`, `SPS-12 Sweeper (Sil.)`, `Jaeger 7.62 PSG T2B`, `Jaeger PSG RDS 230`, `Jaeger 7.62 PSG T3B`) alongside the initial loadout items. Some weapons enforce a `5.0` s or `30.0` s initial cooldown (`m_fPointShootingCoolDownTime`) from mission start; attempting to activate during cooldown or with a disallowed firearm triggers `EmptyShot`.
+- **Contract objectives (`seed/contract_default.json` / `seed/contracts.json`)**:
   - `Data.Objectives[].Id` **must be numeric** (`int`/`double`), not a UUID string — passing a string triggers a type-check breakpoint inside the contracts module.
   - `Primary` is a boolean; `Text` and `SuccessEvent.EventName` are strings; `SuccessEvent.EventValues` is a JSON object.
 - **Blob signature concatenation**: keep `"blobsig": ""` in `auth_dev_init.json` and `blob_signature.json`, because the client appends `blobsig` directly onto static file paths (a non-empty dummy string turns `boot.json` into `boot.json<sig>` and triggers 404s).
@@ -198,7 +239,7 @@ Key quirks verified directly from the client:
 
 ## Helper Tools
 
-All tools are strictly **read-only** against original archives and binaries.
+All analysis tools are strictly **read-only** against original archives and binaries; `patch_hud_banner.py` is an optional local DLL patcher that creates a backup first.
 
 - **`tools/extract_strings.py`**
   Scans selected local binaries for ASCII/UTF-16LE networking, URL, console command, and scene strings and writes summary reports into `catalog/`.
@@ -209,6 +250,11 @@ All tools are strictly **read-only** against original archives and binaries.
   python3 tools/extract_pc_package.py --types GFXF,BLOB,REPO --out /path/to/dump_all
   python3 tools/extract_pc_package.py --pkg /path/to/archive.pc_package --out /path/to/dump_all
   ```
+- **`tools/pkg_viewer.py`**
+  Read-only PySide6 GUI browser for `GKPR` `.pc_package` archives (loads resources on demand without unpacking to disk; optional `ffmpeg`/`ffprobe`/`ffplay` for `GFXV` video playback/export):
+  ```bash
+  python3 tools/pkg_viewer.py /path/to/archive.pc_package
+  ```
 - **`tools/disasm_annotated.py`**
   Lightweight x64 `objdump` wrapper that annotates PE IAT imports, RIP-relative `.rdata` strings, and `jmp` thunks:
   ```bash
@@ -218,6 +264,12 @@ All tools are strictly **read-only** against original archives and binaries.
   Minimal AVM2 (`DoABC2`) bytecode inspector for decompressed Scaleform `.gfx` menu movies to discover which JSON property names each UI tile reads:
   ```bash
   python3 tools/dump_abc_tiles.py MenuTile MessageElement
+  ```
+- **`tools/patch_hud_banner.py`**
+  Optional local patcher replacing the HUD Session ID debug text in `game.ui.dll` (see `docs/PATCHES.md`):
+  ```bash
+  python3 tools/patch_hud_banner.py --dll ../game.ui.dll --apply
+  python3 tools/patch_hud_banner.py --dll ../game.ui.dll --revert
   ```
 
 ---
